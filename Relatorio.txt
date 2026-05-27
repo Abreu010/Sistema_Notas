@@ -1,0 +1,6 @@
+=== RELATÓRIO ===
+Joao Média:5 -  Recuperação
+Lucas Média:6.66667 -  Recuperação
+Abreu Média:8.66667 - Aprovado
+
+Resumo: 1 aprovados, 2 Em recuperação, 0 reprovados. 
