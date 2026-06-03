@@ -1,4 +1,7 @@
-=== RELATÓRIO ===
-six seven Média:4.75 -  Reprovado
+=== RELATORIO ===
+Data do relatorio: Wed Jun 03 09:10:24 2026
 
-Resumo: 0 aprovados, 0 Em recuperação, 1 reprovados. 
+Jao Media:9.5 - Aprovado
+Leo Media:9.5 - Aprovado
+
+Resumo: 2 aprovados, 0 Em recuperacao, 0 reprovados. 
