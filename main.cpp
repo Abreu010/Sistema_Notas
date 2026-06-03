@@ -1,31 +1,33 @@
 #include <iostream>
 #include <string>
 #include <fstream>
-using namespace std;
 #include <ctime>
+
+using namespace std;
 
 int main()
 {
     // Entrada
     string nomes[20];
-    int qtdAlunos;
+    int qtdAlunos = 0; 
     float notas[20][5];
     float media[20];
-    int qtdDisciplinas;
+    int qtdDisciplinas = 0;
     int opcaoInicial;
 
     do
     {
-        // LEITURA DE ALUNOS (Commit)
+        // LEITURA DE ALUNOS
         cout << "\n=== SISTEMAS DE NOTAS 4.0 ===" << endl;
         cout << "1 - Novo Relatorio" << endl;
         cout << "2 - Ver Relatorio" << endl;
         cout << "3 - Sobre meu Sistema" << endl;
-        cout << "4 - Sair do Sistema" << endl; 
+        cout << "4 - Relatorio de Reprovados" << endl;  
+        cout << "5 - Sair do Sistema" << endl;        
         cout << "Escolha uma opcao: ";
         cin >> opcaoInicial;
 
-        // LEITURA DE ARQUIVO (Commit 5)
+        // LEITURA DE ARQUIVO
         if (opcaoInicial == 2)
         {
             ifstream leitura("Relatorio.txt");
@@ -54,10 +56,49 @@ int main()
             cout << " Turma: LOPAL 2026 - SENAI-SP " << endl;
         }
 
+        // RELATÓRIO DE REPROVADOS 
+        else if (opcaoInicial == 4)
+        {
+            if (qtdAlunos == 0)
+            {
+                cout << "\n[Erro] Nenhum dado de aluno cadastrado no sistema ainda. Use a opcao 1 primeiro." << endl;
+            }
+            else
+            {
+                ofstream arqReprovados("reprovados.txt");
+                if (arqReprovados.is_open())
+                {
+                    arqReprovados << "=== RELATORIO DE REPROVADOS ===" << endl;
+                    int contReprovados = 0;
+
+                    for (int i = 0; i < qtdAlunos; i++)
+                    {
+                        // Apenas alunos com média menor que 5
+                        if (media[i] < 5.0)
+                        {
+                            arqReprovados << "Aluno: " << nomes[i] << " - Media: " << media[i] << endl;
+                            contReprovados++;
+                        }
+                    }
+
+                    if (contReprovados == 0)
+                    {
+                        arqReprovados << "Nenhum aluno reprovado no sistema." << endl;
+                    }
+
+                    arqReprovados.close();
+                    cout << "\nRelatorio de reprovados gerado com sucesso em 'reprovados.txt'!" << endl;
+                }
+                else
+                {
+                    cout << "Erro ao criar o arquivo de reprovados." << endl;
+                }
+            }
+        }
+
         // NOVO RELATÓRIO (Opção 1)
         else if (opcaoInicial == 1)
         {
-
             do
             {
                 cout << "\nQuantidade de alunos (1 a 20): ";
@@ -72,7 +113,7 @@ int main()
                 getline(cin, nomes[i]);
             }
 
-            // NOTAS E MÉDIAS (Commit 2)
+            // NOTAS E MÉDIAS
             do
             {
                 cout << "Quantidade de disciplinas(1 a 5): ";
@@ -105,13 +146,27 @@ int main()
                 cout << " " << i + 1 << ". " << nomes[i] << endl;
             }
 
-            // CLASSIFICAÇÃO E RELATÓRIO (Commit 3)
+            // CLASSIFICAÇÃO E RELATÓRIO
             cout << "\n=== RELATORIO ===" << endl; 
             int aprovados = 0, recuperacao = 0, reprovados = 0;
+            
+            // Variáveis para guardar os índices do maior e menor 
+            int indiceMaior = 0;
+            int indiceMenor = 0;
 
             for (int i = 0; i < qtdAlunos; i++)
             {
                 cout << nomes[i] << " - Media: " << media[i] << " - ";
+
+                // Verifica maior e menor média conforme percorre o vetor
+                if (media[i] > media[indiceMaior])
+                {
+                    indiceMaior = i;
+                }
+                if (media[i] < media[indiceMenor])
+                {
+                    indiceMenor = i;
+                }
 
                 if (media[i] >= 7.0)
                 {
@@ -130,12 +185,16 @@ int main()
                 }
             }
 
+            // Exibição do Destaque de Notas 
+            cout << "\nMaior media: " << nomes[indiceMaior] << " (" << media[indiceMaior] << ")" << endl;
+            cout << "Menor media: " << nomes[indiceMenor] << " (" << media[indiceMenor] << ")" << endl;
+
             cout << "\n=== RESUMO DO SISTEMA ===" << endl;
             cout << "Alunos Aprovados: " << aprovados << endl;
             cout << "Alunos em Recuperacao: " << recuperacao << endl;
             cout << "Alunos Reprovados: " << reprovados << endl;
 
-            // SALVAR EM ARQUIVO (Commit 4)
+            // SALVAR EM ARQUIVO
             ofstream arquivo("Relatorio.txt");
 
             if (arquivo.is_open())
@@ -162,6 +221,11 @@ int main()
                         arquivo << " Reprovado" << endl;
                     }
                 }
+                
+                // Também adicionando os destaques no arquivo salvo para completude
+                arquivo << "\nMaior media: " << nomes[indiceMaior] << " (" << media[indiceMaior] << ")" << endl;
+                arquivo << "Menor media: " << nomes[indiceMenor] << " (" << media[indiceMenor] << ")" << endl;
+
                 arquivo << "\nResumo: " << aprovados << " aprovados, " << recuperacao << " Em recuperacao, " << reprovados << " reprovados. " << endl;
 
                 arquivo.close();
@@ -173,8 +237,8 @@ int main()
             }
         }
 
-        // OPÇÃO DE SAÍDA
-        else if (opcaoInicial == 4)
+        // OPÇÃO DE SAÍDA (Alterada para 5)
+        else if (opcaoInicial == 5)
         {
             cout << "\nSaindo do sistema... Ate logo!" << endl;
         }
@@ -185,7 +249,7 @@ int main()
             cout << "\nOpcao invalida! Tente novamente." << endl;
         }
 
-    } while (opcaoInicial != 4); 
+    } while (opcaoInicial != 5); 
 
     return 0;
 }
